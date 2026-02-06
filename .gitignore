@@ -45,5 +45,6 @@ htmlcov/
 # Images (if you don't want to commit)
 pokemonindex.png
 
+
 # Logs
 *.log
