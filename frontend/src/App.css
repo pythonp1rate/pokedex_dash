@@ -1,47 +1,67 @@
 .App {
-    text-align: center;
-    min-height: 100vh;
-    background-color: #f5f5f5;
-  }
-  
-  .App-header {
-    background-color: #282c34;
-    padding: 20px;
-    color: white;
-  }
-  
-  .logo {
-    height: 80px;
-    margin-bottom: 10px;
-  }
-  
+  text-align: center;
+  min-height: 100vh;
+  background-color: #1a1a1a;
+}
+
+.App-header {
+  background-color: #1a1a1a;
+  padding: 20px;
+  color: white;
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+}
+
+.logo {
+  height: 120px;
+  margin: 0;
+}
+
 .search-form {
   margin: 30px auto;
-  max-width: 500px;
+  max-width: 600px;
   display: flex;
   gap: 10px;
+  align-items: center;
 }
 
 .search-input {
   flex: 1;
-  padding: 12px;
-  font-size: 16px;
-  border: 2px solid #ddd;
+  padding: 14px 16px;
+  font-size: 18px;
+  border: none;
   border-radius: 8px;
+  background-color: #2a2a2a;
+  color: white;
+  font-family: 'PokemonGB', monospace;
+}
+
+.search-input::placeholder {
+  color: #888;
 }
 
 .search-button {
-  padding: 12px 24px;
-  font-size: 16px;
-  background-color: #282c34;
-  color: white;
+  padding: 0;
+  width: 50px;
+  height: 50px;
+  background-color: #2a2a2a;
   border: none;
   border-radius: 8px;
   cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.search-icon {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
 }
 
 .search-button:hover:not(:disabled) {
-  background-color: #3a3f4b;
+  background-color: #3a3a3a;
 }
 
 .search-button:disabled {
@@ -67,6 +87,13 @@
   padding: 20px;
   max-width: 600px;
   margin: 0 auto;
+}
+
+.pokemon-number {
+  font-family: 'PokemonGB', monospace;
+  color: #888;
+  font-size: 14px;
+  margin: 5px 0;
 }
 
 .search-result-item {
@@ -98,12 +125,14 @@
 .search-result-info h3 {
   margin: 0 0 5px 0;
   color: #282c34;
+  font-family: 'PokemonGB', monospace;
 }
 
 .search-result-info p {
   margin: 0;
   color: #666;
   font-size: 14px;
+  font-family: 'PokemonGB', monospace;
 }
 
 .already-added-badge {
@@ -116,29 +145,8 @@
   font-size: 12px;
 }
 
-.compare-button {
-  margin: 15px 0;
-  padding: 8px 16px;
-  background-color: #282c34;
-  color: white;
-  border: none;
-  border-radius: 6px;
-  cursor: pointer;
-  font-size: 14px;
-}
-
-.compare-button:hover:not(:disabled) {
-  background-color: #3a3f4b;
-}
-
-.compare-button:disabled {
-  opacity: 0.6;
-  cursor: not-allowed;
-}
-
 .comparison-section {
-  margin: 40px auto;
-  max-width: 1400px;
+  margin: 40px 0;
   padding: 20px;
 }
 
@@ -277,23 +285,51 @@
   height: 300px;
 }
 
+.compare-button {
+  margin: 15px 0;
+  padding: 8px 16px;
+  background-color: #282c34;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.compare-button:hover:not(:disabled) {
+  background-color: #3a3f4b;
+}
+
+.compare-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
 .battle-advantage-section {
   margin-top: 40px;
   padding: 30px 20px;
 }
 
 .advantage-title {
-  text-align: center;
+  text-align: left;
   font-size: 32px;
-  color: #282c34;
+  color: white;
   margin-bottom: 30px;
+  margin-left: 0;
   font-weight: bold;
+  font-family: 'PokemonGB', monospace;
 }
 
 .advantage-cards-grid {
   display: grid;
   gap: 30px;
   max-width: 2400px;
+  margin: 0;
+}
+
+.advantage-cards-grid-1 {
+  grid-template-columns: 1fr;
+  max-width: 600px;
   margin: 0 auto;
 }
 
@@ -346,6 +382,9 @@
   display: flex;
   flex-direction: column;
   min-height: 550px;
+  position: relative;
+  width: 100%;
+  box-sizing: border-box;
 }
 
 .advantage-card:hover {
@@ -353,31 +392,88 @@
   box-shadow: 0 12px 24px rgba(0,0,0,0.3);
 }
 
-.advantage-card-header {
-  display: flex;
+.remove-pokemon-btn {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  background-color: rgba(0, 0, 0, 0.5);
+  color: white;
+  border: none;
+  border-radius: 6px;
+  width: 30px;
+  height: 30px;
+  cursor: pointer;
+  font-size: 24px;
+  line-height: 1;
+  display: none;
   align-items: center;
-  gap: 12px;
-  margin-bottom: 15px;
-  padding-bottom: 12px;
-  border-bottom: 2px solid rgba(255,255,255,0.3);
+  justify-content: center;
+  z-index: 10;
 }
 
-.advantage-pokemon-image {
-  width: 80px;
-  height: 80px;
-  object-fit: contain;
-  filter: drop-shadow(0 4px 8px rgba(0,0,0,0.3));
+.advantage-card:hover .remove-pokemon-btn {
+  display: flex;
 }
 
-.advantage-pokemon-info {
+.remove-pokemon-btn:hover {
+  background-color: rgba(255, 0, 0, 0.8);
+}
+
+.advantage-card-top-section {
+  display: flex;
+  gap: 20px;
   flex: 1;
 }
 
+.advantage-card-left {
+  display: flex;
+  align-items: flex-start;
+}
+
+.advantage-pokemon-image-large {
+  width: 260px;
+  height: 260px;
+  object-fit: contain;
+  margin-top: 20px;
+  image-rendering: pixelated;
+}
+
+.advantage-card-right {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  align-items: flex-start;
+  width: 100%;
+}
+
+.advantage-card-right-top {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: flex-start;
+  text-align: left;
+  max-width: calc(100% - 290px);
+  width: 100%;
+  box-sizing: border-box;
+  flex: 1;
+  min-width: 0;
+}
+
 .advantage-pokemon-name {
-  margin: 0 0 8px 0;
-  font-size: 22px;
+  margin: 0;
+  font-size: 28px;
   font-weight: bold;
   text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+  font-family: 'PokemonGB', monospace;
+}
+
+.advantage-pokemon-number {
+  margin: 0;
+  font-size: 18px;
+  text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+  font-family: 'PokemonGB', monospace;
+  color: rgba(255, 255, 255, 0.9);
 }
 
 .advantage-type-badges {
@@ -394,13 +490,20 @@
   color: white;
   text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
   box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+  font-family: 'PokemonGB', monospace;
 }
 
 .advantage-content {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  margin-bottom: 12px;
+  gap: 12px;
+  margin-top: 15px;
+  min-height: 150px;
+  width: fit-content;
+  max-width: 100%;
+  box-sizing: border-box;
+  align-self: flex-end;
+  margin-left: auto;
 }
 
 .advantage-section {
@@ -408,6 +511,9 @@
   border-radius: 8px;
   padding: 10px;
   backdrop-filter: blur(10px);
+  width: 220px;
+  min-width: 220px;
+  box-sizing: border-box;
 }
 
 .advantage-section.strong {
@@ -431,6 +537,7 @@
   margin-bottom: 8px;
   text-transform: uppercase;
   letter-spacing: 0.5px;
+  font-family: 'PokemonGB', monospace;
 }
 
 .advantage-list {
@@ -458,11 +565,13 @@
   font-size: 12px;
   min-width: 30px;
   text-align: right;
+  font-family: 'PokemonGB', monospace;
 }
 
 .advantage-opponent-name {
   flex: 1;
   font-size: 12px;
+  font-family: 'PokemonGB', monospace;
 }
 
 .advantage-neutral {
@@ -471,15 +580,31 @@
   color: rgba(255,255,255,0.7);
   font-style: italic;
   font-size: 12px;
+  font-family: 'PokemonGB', monospace;
+}
+
+.advantage-lower-column {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: 100%;
+  align-items: center;
+  box-sizing: border-box;
+  margin-top: 20px;
 }
 
 .advantage-stats-section {
-  margin-top: auto;
-  margin-bottom: 12px;
-  background: rgba(255,255,255,0.1);
+  background: rgba(255,255,255,0.15);
   border-radius: 12px;
-  padding: 12px;
+  padding: 15px;
+  width: 100%;
+  max-width: 95%;
   backdrop-filter: blur(10px);
+  box-sizing: border-box;
+  margin-left: auto;
+  margin-right: auto;
+  display: flex;
+  flex-direction: column;
 }
 
 .stats-bars-container {
@@ -497,37 +622,116 @@
 
 .stats-bar-label {
   font-weight: bold;
-  min-width: 70px;
+  width: 80px;
   text-align: left;
+  font-family: 'PokemonGB', monospace;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .stats-bar-value {
   font-weight: bold;
-  min-width: 40px;
+  width: 60px;
   text-align: right;
+  font-family: 'PokemonGB', monospace;
+  display: inline-block;
+  flex-shrink: 0;
 }
 
 .stats-bar-wrapper {
-  flex: 1;
+  width: 284px;
   height: 20px;
   background: rgba(255,255,255,0.1);
   border-radius: 10px;
   overflow: hidden;
   position: relative;
+  flex-shrink: 0;
 }
 
 .stats-bar {
   height: 100%;
-  background: white;
+  background: rgba(255, 255, 255, 0.85);
   border-radius: 10px;
   transition: width 0.3s ease, opacity 0.3s ease;
 }
 
 .advantage-stats-chart {
-  background: rgba(255,255,255,0.25);
+  background: rgba(255,255,255,0.15);
   border-radius: 12px;
-  padding: 20px;
-  backdrop-filter: blur(10px);
+  padding: 15px;
   overflow: visible;
-  min-height: 280px;
+  width: 100%;
+  max-width: 95%;
+  height: 280px;
+  backdrop-filter: blur(10px);
+  box-sizing: border-box;
+  margin-left: auto;
+  margin-right: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Moves – samma stil som övriga kortsektioner */
+.advantage-moves-section {
+  margin-top: 20px;
+  width: 100%;
+  max-width: 95%;
+  margin-left: auto;
+  margin-right: auto;
+  background: rgba(255,255,255,0.15);
+  border-radius: 12px;
+  padding: 15px;
+  backdrop-filter: blur(10px);
+  box-sizing: border-box;
+}
+
+.advantage-moves-section .advantage-label {
+  margin-bottom: 10px;
+}
+
+.advantage-moves-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.advantage-move-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(255,255,255,0.1);
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-family: 'PokemonGB', monospace;
+  font-size: 13px;
+  transition: background 0.2s;
+}
+
+.advantage-move-item:hover {
+  background: rgba(255,255,255,0.2);
+}
+
+.advantage-move-type-badge {
+  padding: 3px 8px;
+  border-radius: 10px;
+  font-size: 11px;
+  font-weight: bold;
+  color: white;
+  text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+  box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+  flex-shrink: 0;
+}
+
+.advantage-move-name {
+  font-weight: bold;
+  color: #fff;
+  flex: 1;
+  min-width: 0;
+}
+
+.advantage-move-meta {
+  color: rgba(255,255,255,0.9);
+  font-size: 12px;
+  flex-shrink: 0;
 }

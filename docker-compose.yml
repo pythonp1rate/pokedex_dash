@@ -11,6 +11,8 @@ services:
     volumes:
       - postgres_data:/var/lib/postgresql/data
       - ./data/Pokemon.csv:/tmp/Pokemon.csv
+      - ./data/moves.csv:/tmp/moves.csv
+      - ./data/pokemon_moves.csv:/tmp/pokemon_moves.csv
 
 volumes:
   postgres_data:

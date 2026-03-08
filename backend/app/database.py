@@ -133,3 +133,29 @@ def get_stats_summary():
     cursor.close()
     conn.close()
     return stats
+
+
+def get_moves_for_pokemon(pokemon_id):
+    conn = get_db()
+    cursor = conn.cursor()
+    cursor.execute("""
+        SELECT m.id, m.name, m.type, m.category, m.power, m.accuracy, m.pp
+        FROM moves m
+        JOIN pokemon_moves pm ON pm.move_id = m.id
+        WHERE pm.pokemon_id = %s
+    """, (pokemon_id,))
+    rows = cursor.fetchall()
+    cursor.close()
+    conn.close()
+    result = []
+    for row in rows:
+        result.append({
+            'id': row[0],
+            'name': row[1],
+            'type': row[2],
+            'category': row[3],
+            'power': row[4],
+            'accuracy': row[5],
+            'pp': row[6]
+        })
+    return result

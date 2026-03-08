@@ -31,3 +31,7 @@ export const comparePokemon = async (pokemonNames) => {
     body: JSON.stringify(pokemonNames),
   });
 };
+
+export const getPokemonMoves = async (name) => {
+  return fetchAPI(`/pokemon/${encodeURIComponent(name)}/moves`);
+};

@@ -1,6 +1,6 @@
-from fastapi import FastAPI, Query, Body
+from fastapi import FastAPI, Query, Body, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
-from app.database import search_pokemon, get_pokemon_by_name
+from app.database import search_pokemon, get_pokemon_by_name, get_moves_for_pokemon
 from app.services.p_type import get_battle_advantages
 
 app = FastAPI()
@@ -26,6 +26,14 @@ async def search_pokemon_route(q: str = Query(...)):
 @app.get("/api/pokemon/{name}")
 async def get_pokemon_by_name_route(name: str):
     return get_pokemon_by_name(name)
+
+@app.get("/api/pokemon/{name}/moves")
+async def get_pokemon_moves_route(name: str):
+    pokemon = get_pokemon_by_name(name)
+    if pokemon is None:
+        raise HTTPException(status_code=404, detail="Pokemon not found")
+    moves = get_moves_for_pokemon(pokemon["ID"])
+    return {"moves": moves}
 
 @app.post("/api/pokemon/compare")
 async def compare_pokemon(pokemon_names: list[str] = Body(...)):
